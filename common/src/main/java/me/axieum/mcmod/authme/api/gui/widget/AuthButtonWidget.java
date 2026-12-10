@@ -4,13 +4,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -201,7 +201,7 @@ public class AuthButtonWidget extends ImageButton
     /**
      * Adjusts the default mouse up behaviour to trigger a click.
      *
-     * @see ImageButton#mouseClicked(MouseButtonEvent mouseButtonEvent, boolean bl)
+     * @see ImageButton#mouseReleased(MouseButtonEvent mouseButtonEvent)
      */
     @Override
     public boolean mouseReleased(MouseButtonEvent mouseButtonEvent)
@@ -244,13 +244,13 @@ public class AuthButtonWidget extends ImageButton
     }
 
     @Override
-    public void extractContents(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta)
+    public void extractContents(@NotNull GuiGraphicsExtractor context)
     {
         // Cascade the rendering
-        super.extractContents(context, mouseX, mouseY, delta);
+        super.extractContents(context);
 
         // Render the current session status
-        final int u;
+        final float u;
         switch (sessionStatus) {
             case VALID -> u = 0;
             case OFFLINE -> u = 8;
@@ -258,7 +258,7 @@ public class AuthButtonWidget extends ImageButton
         }
 
         context.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             SESSION_STATUS_TEXTURE,
             getX() + width - 6,
             getY() - 1,
