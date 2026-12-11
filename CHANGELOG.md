@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.3.0+26.4](https://github.com/axieum/authme/compare/v9.3.0+26.3...v9.3.0+26.4) (2026-12-11)
+
+
+### Features
+
+* add Minecraft 26.4 support ([#174](https://github.com/axieum/authme/issues/174)) ([2169bce](https://github.com/axieum/authme/commit/2169bceb048433afe1ed7fd3cde09c628fc60e66))
+
 ## [9.3.0+26.3](https://github.com/axieum/authme/compare/v9.3.0+26.2...v9.3.0+26.3) (2026-09-19)
 
 
