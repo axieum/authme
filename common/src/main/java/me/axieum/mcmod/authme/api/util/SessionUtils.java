@@ -12,6 +12,7 @@ import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
 import com.mojang.realmsclient.client.RealmsClient;
 import com.mojang.realmsclient.gui.RealmsDataFetcher;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import net.minecraft.client.gui.screens.social.PlayerSocialManager;
@@ -80,7 +81,7 @@ public final class SessionUtils
 
         // Create a new Minecraft services discovery service to re-discover the services
         MinecraftServicesDiscoveryService discovery = MinecraftServicesDiscoveryService.create(
-            ((MinecraftAccessor) client).getProxy(), !offlineDeveloperMode
+            ((MinecraftAccessor) client).getProxy(), SharedConstants.getCurrentVersion().id()
         );
 
         // Re-create the user API service (ignore offline session)
